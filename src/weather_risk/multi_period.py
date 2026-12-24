@@ -355,7 +355,7 @@ def evaluate(forecasts, config):
     comparisons["role"] = np.where(primary, "primary", np.where(comparisons.period.eq("test"), "secondary", "descriptive"))
     comparisons["pvalue_holm"] = np.nan
     secondary = comparisons.role.eq("secondary")
-    comparisons.loc[secondary, "pvalue_holm"] = holm_adjust(comparisons.loc[secondary, "pvalue"])
+    comparisons.loc[secondary, "pvalue_holm"] = np.array(holm_adjust(comparisons.loc[secondary, "pvalue"]), dtype=float)
     return pd.DataFrame(scores), comparisons, pd.DataFrame(sets)
 
 
