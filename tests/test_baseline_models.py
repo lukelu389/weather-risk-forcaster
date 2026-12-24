@@ -127,7 +127,8 @@ class LogVarianceTests(unittest.TestCase):
         current = np.array([[5., np.nan]])
         single = predict_log_variance(current, params)
         batch = predict_log_variance(np.vstack((current, [[1e6, -1e6], [np.nan, np.nan]])), params)
-        np.testing.assert_array_equal(single, batch[:1])
+        # Matrix products may differ in the last digit with batch size on some platforms.
+        np.testing.assert_allclose(single, batch[:1], rtol=1e-13, atol=0)
         self.assertEqual(params, original)
         self.assertEqual(params["medians"], [2.5, 8.])
 
