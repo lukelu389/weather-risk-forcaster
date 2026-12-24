@@ -95,18 +95,3 @@ See the [complete coverage report](../reports/extensions/history_report.md).
 The earlier phase-change PDF is preserved as a record of the completed pilot
 before these extensions. The README and this review carry the updated status.
 The previous research follow-up remains paused.
-
-## Three interview questions
-
-1. **Why can an extension be reproducible while its data gate fails?**
-   Reproducibility means the same source bytes and code produce the same outputs.
-   It does not make missing or invalid data suitable for modelling. Here the
-   rejection report itself reproduces, and the failure remains visible.
-2. **Why isn't ALFRED's vintage date equivalent to a verified publication time?**
-   A date does not establish which intraday forecast origins could have seen a
-   release. Strict selection withholds it; an explicit approximation waits until
-   the next local midnight and keeps the weaker provenance label.
-3. **Why does rolling a futures position not earn the price difference between
-   expiries?** Each expiry has its own cost basis and settlement cashflows. A
-   roll closes one contract and opens another. P&L comes from those individual
-   price changes and fills, with costs and FX accounted for separately.

@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := src
 
-.PHONY: test demo reproduce live live-smoke eda baselines ml evaluate sensitivity portfolio history verify-results test-full package-source
+.PHONY: test demo reproduce live live-smoke eda baselines ml evaluate sensitivity portfolio history verify-results traffic-light site test-full package-source
 test:
 	$(PYTHON) scripts/run_tests.py
 
@@ -41,6 +41,13 @@ history:
 # Core reviewer path: uses only the standard library and published derived evidence.
 verify-results:
 	$(PYTHON) scripts/verify_results.py
+
+traffic-light:
+	$(PYTHON) -m weather_risk.traffic_light
+
+# Rebuild docs/index.html from the published reports.
+site: traffic-light
+	$(PYTHON) scripts/build_site.py
 
 test-full:
 	$(PYTHON) scripts/run_tests.py --require-no-skips

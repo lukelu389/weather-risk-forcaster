@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather and energy tail risk</title>
+<meta name="description" content="Nine VaR and Expected Shortfall models for gas, oil and Canadian energy equities, tested on 2024–2025 data with and without weather inputs.">
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--muted:#5c5c5c;--grid:#e7e7e7;--axis:#c2c2c2;--series:#257de0;--wash:#257de01a;--green:#dff0e3;--green-ink:#0b5a2a;--amber:#fdebc8;--amber-ink:#6b4200;--red:#f8d3d0;--red-ink:#8a1512}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--muted:#a6a6a6;--grid:#303030;--axis:#474747;--series:#338ced;--wash:#338ced26;--green:#12351f;--green-ink:#9fe0b4;--amber:#40300d;--amber-ink:#f7cf7d;--red:#4a1b1a;--red-ink:#ffb7b2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:auto;padding:56px 24px 72px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.025em;margin:0 0 18px;max-width:18em;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 14px;max-width:44em}.lead{font-size:19px;line-height:1.5}.muted,.note{color:var(--muted)}.note{font-size:14px}
+a{color:inherit;text-decoration-color:var(--series);text-underline-offset:3px}
+section{margin-top:64px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:34px 0 0;padding:0}
+.facts dt{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2}.facts dd{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.45}.facts>div{display:flex;flex-direction:column}
+.controls{display:flex;flex-wrap:wrap;gap:16px 28px;margin:20px 0}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}legend{font-size:13px;color:var(--muted);padding:0;margin-bottom:5px}
+fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;opacity:0;inset:0}
+fieldset span{display:block;padding:7px 13px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);font-size:14px}
+fieldset input:checked+span{background:var(--ink);color:var(--page);border-color:var(--ink)}fieldset input:focus-visible+span{outline:3px solid var(--series);outline-offset:2px}
+.multiples{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 24px}
+figure{margin:0;min-width:0}figcaption{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px;font-weight:600;margin-bottom:4px}
+.zone{font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.zone.green{background:var(--green);color:var(--green-ink)}.zone.amber{background:var(--amber);color:var(--amber-ink)}.zone.red{background:var(--red);color:var(--red-ink)}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--muted);font-size:12px;font-family:inherit}svg text.name,svg text.value{fill:var(--ink);font-size:13px;paint-order:stroke;stroke:var(--page);stroke-width:5px;stroke-linejoin:round}
+.hit{fill:transparent}.hit:hover,.hit:focus{fill:var(--wash);outline:none}
+details{margin-top:18px}summary{cursor:pointer;font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;width:100%;margin-top:10px}th,td{padding:7px 12px 7px 0;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{color:var(--muted);font-weight:500}tbody th{font-weight:400}
+ul{padding-left:20px;max-width:44em}li{margin:0 0 8px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);padding:7px 10px;border-radius:6px;font-size:13px;line-height:1.4;z-index:9;max-width:260px;white-space:pre-line}#tip[hidden]{display:none}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--grid);font-size:14px;color:var(--muted)}
+@media(max-width:760px){.multiples{grid-template-columns:1fr 1fr;gap:22px 16px}.facts{grid-template-columns:1fr;gap:18px}main{padding-top:36px}}
+@media(max-width:480px){.multiples{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>Does weather data improve energy risk forecasts? This test found no reliable gain.</h1>
+<p class="lead">Nine models forecast Value at Risk (VaR) and Expected Shortfall (ES) for natural gas, crude oil and a basket of Canadian energy and utility stocks. Three pairs of models differ only in whether they see weather. All were fixed before being scored on 2024–2025.</p>
+<p><a href="__REPO__">Code and method on GitHub</a> · <a href="__REPO__/blob/main/output/pdf/committee-memo.pdf">Two-page committee memo</a></p>
+<dl class="facts" id="facts"></dl>
+</header>
+
+<section aria-labelledby="h-basel"><h2 id="h-basel">Would a bank's backtest accept these models?</h2>
+<p>Banks count the days when losses exceed 99% VaR over about a year. Under Basel's traffic-light zones, 0–4 exceptions is green, 5–9 is amber and 10 or more is red. The charts show that count for every rolling window of 250 observations.</p>
+<div class="controls"><fieldset id="asset"><legend>Asset</legend></fieldset></div>
+<div class="multiples" id="rolling"></div>
+<p class="note" id="rolling-note" style="margin-top:18px"></p>
+<details><summary>Show as a table</summary><div class="scroll" id="rolling-table"></div></details>
+</section>
+
+<section aria-labelledby="h-cov"><h2 id="h-cov">How often did losses exceed VaR?</h2>
+<p>A well-calibrated 99% VaR is exceeded on 1% of days, and a 95% VaR on 5%. Too many exceptions means risk was understated. Too few means it was overstated, which could tie up capital.</p>
+<div class="controls"><fieldset id="cov-asset"><legend>Asset</legend></fieldset><fieldset id="cov-level"><legend>Confidence</legend></fieldset></div>
+<div id="coverage"></div>
+<p class="note">Bars are 95% exact binomial intervals. They assume exceptions are independent, which clustered losses violate.</p>
+<details><summary>Show as a table</summary><div class="scroll" id="coverage-table"></div></details>
+</section>
+
+<section aria-labelledby="h-weather"><h2 id="h-weather">What did weather add?</h2>
+<p>Each row compares a model with weather against the same model without it. The measure is the change in average quantile loss, the standard score for a VaR forecast. Left of zero, weather helped. On the equity basket, all three models scored worse with it.</p>
+<div class="controls"><fieldset id="wx-level"><legend>Confidence</legend></fieldset></div>
+<div id="weather"></div>
+<p class="note">Bars are 95% block-bootstrap intervals for each comparison alone, shown as a share of the model's average loss without weather. After adjusting for all 165 planned comparisons, no weather effect is statistically significant. That does not prove weather is irrelevant.</p>
+<details><summary>Show as a table</summary><div class="scroll" id="weather-table"></div></details>
+</section>
+
+<section aria-labelledby="h-cad"><h2 id="h-cad">What does it mean in dollars?</h2>
+<p>On CAD 1 million split equally across Enbridge, Suncor, Fortis and Emera, the choice of model alone moves average 99% ES by thousands of dollars.</p>
+<div id="cad"></div>
+<p class="note" id="cad-note"></p>
+<details><summary>Show as a table</summary><div class="scroll" id="cad-table"></div></details>
+</section>
+
+<section aria-labelledby="h-limits"><h2 id="h-limits">What this does not show</h2>
+<ul>
+<li><strong>It is not a trading strategy.</strong> There is no alpha claim, and spot prices are not investable futures.</li>
+<li><strong>Data are revised history.</strong> Release delays are assumed, so this is not proof of what was knowable on each day.</li>
+<li><strong>Weather is a narrow proxy.</strong> It means observed Toronto and Calgary heating and cooling degree days, not weather forecasts.</li>
+<li><strong>Tail samples are small.</strong> Two years give about five expected exceptions per asset at 99%.</li>
+<li><strong>The Basel view was added afterwards.</strong> It describes saved results and is not a regulatory backtest.</li>
+</ul>
+<p><a href="__REPO__/blob/main/docs/model-limitations.md">Full limitations</a></p>
+</section>
+<footer>Every figure on this page is built from hash-checked tables in the <a href="__REPO__">repository</a>. The page makes no network requests. For research and education only.</footer>
+</main>
+<div id="tip" role="status" hidden></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent),$=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg",zoneOf=n=>n<5?"green":n<10?"amber":"red";
+const el=(tag,attrs={},text)=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;return e};
+const S=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;return e};
+const n=(v,d=0)=>v.toLocaleString("en-CA",{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed=v=>(v>0?"+":v<0?"−":"")+n(Math.abs(v),1)+"%";
+const tip=$("tip");
+function showTip(text,x,y){tip.textContent=text;tip.hidden=false;const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(x+14,innerWidth-r.width-8))+"px";tip.style.top=Math.max(8,y-r.height-12)+"px"}
+const hideTip=()=>{tip.hidden=true};
+function hover(node,text){node.setAttribute("tabindex","0");node.setAttribute("aria-label",text.replaceAll("\n",", "));node.addEventListener("pointermove",e=>showTip(text,e.clientX,e.clientY));node.addEventListener("pointerleave",hideTip);node.addEventListener("focus",()=>{const r=node.getBoundingClientRect();showTip(text,r.left+r.width/2,r.top)});node.addEventListener("blur",hideTip)}
+function options(id,entries,render){const box=$(id);entries.forEach(([value,label],i)=>{const l=el("label"),input=el("input",{type:"radio",name:id,value});input.checked=i===0;input.addEventListener("change",render);l.append(input,el("span",{},label));box.append(l)})}
+const chosen=id=>document.querySelector(`input[name="${id}"]:checked`).value;
+function table(id,head,rows){const t=el("table"),h=el("tr"),b=el("tbody");head.forEach(x=>h.append(el("th",{scope:"col"},x)));const th=el("thead");th.append(h);rows.forEach(r=>{const tr=el("tr");r.forEach((v,i)=>tr.append(i?el("td",{},v):el("th",{scope:"row"},v)));b.append(tr)});t.append(th,b);$(id).replaceChildren(t)}
+
+function drawRolling(){
+ const asset=chosen("asset"),dates=D.windows[asset],rows=D.traffic.filter(r=>r.asset===asset),top=Math.max(12,...rows.map(r=>r.worst))+1;
+ const W=300,H=132,L=22,R=4,T=8,B=20,x=i=>L+(W-L-R)*i/(dates.length-1),y=v=>H-B-(H-B-T)*v/top;
+ $("rolling").replaceChildren(...rows.map(r=>{
+  const f=el("figure"),c=el("figcaption");c.append(el("span",{},D.models[r.model]),el("span",{class:"zone "+zoneOf(r.worst)},`peak ${r.worst}, ${zoneOf(r.worst)}`));
+  const s=S("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`${D.models[r.model]}: peak ${r.worst} exceptions, last window ${r.last}`});
+  s.append(S("line",{x1:L,x2:W-R,y1:y(0),y2:y(0),stroke:"var(--axis)"}),S("text",{x:L-6,y:y(0)+4,"text-anchor":"end"},"0"));
+  [5,10].forEach(v=>s.append(S("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"var(--muted)","stroke-width":1,"stroke-dasharray":"6 4"}),S("text",{x:L-6,y:y(v)+4,"text-anchor":"end"},v)));
+  let d=`M${x(0)},${y(r.counts[0])}`;r.counts.forEach((v,i)=>{if(i)d+=`H${x(i).toFixed(1)}`+(v!==r.counts[i-1]?`V${y(v).toFixed(1)}`:"")});
+  s.append(S("path",{d:d+`V${y(0)}H${x(0)}Z`,fill:"var(--wash)"}),S("path",{d,fill:"none",stroke:"var(--series)","stroke-width":2,"stroke-linejoin":"round"}));
+  s.append(S("text",{x:L,y:H-4},dates[0].slice(0,7)),S("text",{x:W-R,y:H-4,"text-anchor":"end"},dates.at(-1).slice(0,7)));
+  const cross=S("line",{y1:T,y2:y(0),stroke:"var(--muted)",visibility:"hidden"}),hit=S("rect",{x:L,y:0,width:W-L-R,height:H-B,fill:"transparent"});
+  hit.addEventListener("pointermove",e=>{const b=hit.getBoundingClientRect(),i=Math.max(0,Math.min(dates.length-1,Math.round((e.clientX-b.left)/b.width*(dates.length-1))));cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");showTip(`${r.counts[i]} exceptions, ${zoneOf(r.counts[i])}\nWindow ending ${dates[i]}`,e.clientX,e.clientY)});
+  hit.addEventListener("pointerleave",()=>{cross.setAttribute("visibility","hidden");hideTip()});
+  s.append(cross,hit);f.append(c,s);return f}));
+ $("rolling-note").textContent=D.notes[asset]+" Dashed lines mark the amber (5) and red (10) thresholds. A correct model expects 2.5.";
+ table("rolling-table",["Model","Exceptions / scored","Peak window","Peak zone","Last window","Last zone"],rows.map(r=>[D.models[r.model],`${r.exceptions} / ${r.scored}`,n(r.worst),zoneOf(r.worst),n(r.last),zoneOf(r.last)]));
+}
+function intervals(target,rows,{ref,refLabel,fmt,label}){
+ const wide=$(target).clientWidth>620,W=wide?980:420,L=wide?250:12,R=wide?70:58,row=wide?34:52,T=26,H=T+rows.length*row+26;
+ const lo=Math.min(ref,...rows.map(r=>r.low)),hi=Math.max(ref,...rows.map(r=>r.high)),pad=(hi-lo)*.04,a=lo<0?lo-pad:0,b=hi+pad,x=v=>L+(W-L-R)*(v-a)/(b-a);
+ const s=S("svg",{viewBox:`0 0 ${W} ${H}`,role:"group","aria-label":label});
+ const raw=(b-a)/(wide?6:4),mag=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(k=>k*mag).find(k=>k>=raw);
+ for(let v=Math.ceil(a/step)*step;v<=b;v+=step)s.append(S("line",{x1:x(v),x2:x(v),y1:T,y2:H-24,stroke:"var(--grid)"}),S("text",{x:x(v),y:H-6,"text-anchor":"middle"},n(Math.abs(v)<step/1e6?0:v,step<1?1:0)+"%"));
+ s.append(S("line",{x1:x(ref),x2:x(ref),y1:T-4,y2:H-24,stroke:"var(--muted)","stroke-width":1.5,"stroke-dasharray":"6 4"}),S("text",{x:x(ref),y:T-10,"text-anchor":x(ref)<L+60?"start":"middle"},refLabel));
+ rows.forEach((r,i)=>{const mid=T+i*row+(wide?row/2:row*.66);
+  s.append(wide?S("text",{x:0,y:mid+4,class:"name"},r.name):S("text",{x:L,y:mid-14,class:"name"},r.name));
+  s.append(S("line",{x1:x(r.low),x2:x(r.high),y1:mid,y2:mid,stroke:"var(--series)","stroke-width":2,"stroke-linecap":"round"}),S("circle",{cx:x(r.value),cy:mid,r:5,fill:"var(--series)",stroke:"var(--page)","stroke-width":2}),S("text",{x:W,y:mid+4,"text-anchor":"end",class:"value"},fmt(r.value)));
+  const hit=S("rect",{x:0,y:T+i*row,width:W,height:row,class:"hit",rx:4});hover(hit,`${fmt(r.value)}\n${r.name}\n95% interval ${fmt(r.low)} to ${fmt(r.high)}`+(r.extra?"\n"+r.extra:""));s.append(hit)});
+ $(target).replaceChildren(s)}
+const pct=v=>n(v,1)+"%";
+function drawCoverage(){
+ const asset=chosen("cov-asset"),level=Number(chosen("cov-level")),ref=100*(1-level);
+ const rows=D.coverage.filter(r=>r.asset===asset&&r.level===level).map(r=>({...r,name:D.models[r.model],extra:`${r.k} of ${r.n} observations`}));
+ intervals("coverage",rows,{ref,refLabel:`Target ${n(ref)}%`,fmt:pct,label:"Observed exception rate by model"});
+ table("coverage-table",["Model","Exceptions","Observations","Rate","95% interval"],rows.map(r=>[r.name,n(r.k),n(r.n),pct(r.value),`${pct(r.low)} to ${pct(r.high)}`]))}
+function drawWeather(){
+ const level=Number(chosen("wx-level")),rows=D.weather.filter(r=>r.level===level).map(r=>({...r,name:`${D.assets[r.asset]}: ${r.pair}`,extra:`Adjusted p-value ${n(r.p,2)}`}));
+ intervals("weather",rows,{ref:0,refLabel:"No change",fmt:signed,label:"Change in quantile loss from adding weather"});
+ table("weather-table",["Comparison","Change in loss","95% interval","Adjusted p-value"],rows.map(r=>[r.name,signed(r.value),`${signed(r.low)} to ${signed(r.high)}`,n(r.p,2)]))}
+function drawCad(){
+ const rows=[...D.cad].sort((a,b)=>b.es-a.es),wide=$("cad").clientWidth>620,W=wide?980:420,L=wide?250:0,row=wide?34:50,H=rows.length*row,max=rows[0].es,x=v=>(W-L-80)*v/max;
+ const s=S("svg",{viewBox:`0 0 ${W} ${H}`,role:"group","aria-label":"Average 99% Expected Shortfall by model"});
+ rows.forEach((r,i)=>{const y=i*row+(wide?8:24),w=x(r.es);
+  s.append(S("text",{x:0,y:wide?y+13:y-6,class:"name"},D.models[r.model]),S("path",{d:`M${L},${y}h${w-4}q4,0 4,4v10q0,4 -4,4h${4-w}z`,fill:"var(--series)"}),S("text",{x:L+w+8,y:y+13,class:"value"},n(r.es)));
+  const hit=S("rect",{x:0,y:i*row,width:W,height:row,class:"hit",rx:4});hover(hit,`CAD ${n(r.es)} average 99% ES\nCAD ${n(r.var)} average 99% VaR\n${D.models[r.model]}`);s.append(hit)});
+ $("cad").replaceChildren(s);
+ $("cad-note").textContent=`Average 99% ES in CAD per observation. The position resets to CAD 1 million each time, before costs. The worst actual loss was CAD ${n(D.worst)}. A lower number is not a better model.`;
+ table("cad-table",["Model","Average 99% VaR (CAD)","Average 99% ES (CAD)"],rows.map(r=>[D.models[r.model],n(r.var),n(r.es)]))}
+D.facts.forEach(([value,text])=>{const d=el("div");d.append(el("dt",{},value),el("dd",{},text));$("facts").append(d)});
+const assets=Object.entries(D.assets),levels=[["0.99","99%"],["0.95","95%"]];
+options("asset",assets,drawRolling);options("cov-asset",assets,drawCoverage);options("cov-level",levels,drawCoverage);options("wx-level",levels,drawWeather);
+const responsive=()=>{drawCoverage();drawWeather();drawCad()};
+drawRolling();responsive();let width=innerWidth;addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;responsive()}});
+</script>
+</body></html>

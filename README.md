@@ -1,66 +1,73 @@
-# Weather-Aware Energy and Commodity Risk Forecaster
+# Weather and energy tail risk
 
-**Do lagged weather observations improve volatility and tail-risk forecasts beyond standard financial controls?** This research pilot compares nine models for Henry Hub spot, WTI spot changes and a four-stock Canadian energy/utility basket.
+[![CI](https://github.com/lukelu389/weather-risk-forcaster/actions/workflows/ci.yml/badge.svg)](https://github.com/lukelu389/weather-risk-forcaster/actions/workflows/ci.yml)
 
-**Result:** the 2024–2025 evaluation does not establish a general weather-feature advantage. Material VaR/ES calibration weaknesses remain. No matched weather comparison rejects after multiplicity adjustment in the disclosed bootstrap sensitivity. Non-rejection is not evidence of equivalence.
+**Does weather data improve risk forecasts for energy markets?** I compared nine Value at Risk (VaR) and Expected Shortfall (ES) models on natural gas, crude oil and a basket of Canadian energy and utility stocks. Three pairs of models differ only in whether they see weather. All nine were fixed before being scored on 2024–2025.
 
-The contribution is an auditable comparison: availability-aware features, matured training labels, matched weather ablations, a recorded evaluation boundary, and preserved negative results.
+**Answer: this test found no reliable gain from weather, and several gas models would have failed a bank-style backtest.**
 
-[Committee memo (PDF)](output/pdf/committee-memo.pdf) · [Recruiter guide](docs/recruiter-guide.md) · [Full results](reports/phase5/evaluation_report.md) · [Release review](docs/release-review.md) · [Financial context](docs/financial-context.md) · [CI checks](https://github.com/lukelu389/weather-risk-forcaster/actions/workflows/ci.yml)
+[Two-page committee memo](output/pdf/committee-memo.pdf) · [Backtest report](reports/traffic-light/traffic_light_report.md) · [Full results](reports/phase5/evaluation_report.md) · [Limitations](docs/model-limitations.md)
 
-![Final-period VaR coverage by asset, model and confidence level](reports/phase5/01_var_coverage.png)
+## Key findings
 
-Dots show observed exceedance rates; dashed lines show the nominal 5% or 1% rate. Bars are pointwise exact binomial intervals that assume independent exceedances. Henry Hub weather SSM has 19 exceptions in 477 dates at 99% VaR; coverage alone also misses exception clustering. Read the [limitations](docs/model-limitations.md) before treating any model as suitable for use.
+![Most 99% VaR exceptions in any 250-observation window, by model and asset](reports/traffic-light/worst_window.svg)
 
-## Try it locally
+1. **Weather did not reliably help.** None of the 18 matched weather comparisons is statistically significant after adjusting for multiple testing. On the equity basket, all three weather models scored worse. This does not prove weather is irrelevant.
+2. **Natural gas breaks the models.** Four of nine gas models reach the red zone of Basel's traffic-light test. The state-space model with weather had 19 exceptions in 477 observations, against about 5 expected.
+3. **A year-end check would have missed it.** All 27 model and asset pairs are green in the last window. The failures only show up in the rolling history.
+4. **Passing is not the same as accurate.** Gas GARCH had 1 exception in 477 observations. It passes, but it overstates risk, which could tie up capital.
+5. **Model choice moves the number.** On the same CAD 1 million equity basket, average 99% ES ranges from CAD 20,122 to CAD 25,535 depending on the model.
 
-Python 3.11+ and `make`; the following commands use only the Python standard library and need no API keys, GPU or provider data:
+The Basel view was added after the evaluation. It describes saved results and is not a regulatory backtest.
+
+## Explore the results
+
+Clone the repository and open [`docs/index.html`](docs/index.html) in a browser. It is one self-contained interactive page and needs no server.
+
+With Python 3.11+ and `make`, these commands use only the standard library. They need no API keys or data downloads:
 
 ```sh
-make demo
-make verify-results
+make verify-results   # recompute the published VaR statistics from 27,882 exception records
+make traffic-light    # rebuild the Basel-style backtest
+make demo             # run the data pipeline on synthetic data
+make test             # run the tests available in this environment
 ```
 
-`demo` creates a deterministic, explicitly synthetic ingestion run under `runs/demo-*/`, with observations, as-of alignment diagnostics and a manifest. `verify-results` checks the [public evidence](evidence/README.md) and saved-result claims; it does not train the nine models or reproduce private raw inputs. Without `make`, use:
+## How the study works
 
-```sh
-PYTHONPATH=src python3 -m weather_risk --mode demo --config config/demo.json
-python3 scripts/verify_results.py
-```
-
-Download or clone the repository, then open [reports/phase7/dashboard/index.html](reports/phase7/dashboard/index.html) in a browser for offline interactive views. GitHub's file viewer does not run the dashboard. The [memo](reports/phase7/committee-memo.md), [coverage figure](reports/phase5/01_var_coverage.png), [weather figure](reports/phase5/02_weather_comparisons.png) and saved tables provide static alternatives.
-
-## Study design and interpretation
-
-| Component | Recorded pilot |
+| Part | Choice |
 |---|---|
-| Periods | 2018–2021 development; 2022–2023 tuning; 2024–2025 final evaluation |
-| Targets | Henry Hub percentage log returns; WTI USD/barrel changes; equal-weight ENB.TO/SU.TO/FTS.TO/EMA.TO basket percentage log returns |
-| Models | Historical simulation, GARCH, GJR-GARCH; seasonal/weather variance; control/weather GRU; control/weather diagonal state-space model |
-| Comparison | Same valid dates within each asset; 95%/99% VaR and ES; matched architecture and training budgets |
-| Final sample | 477 gas, 473 WTI and 502 basket dates; 27,882 forecast rows including both confidence levels |
-| Monetary illustration | Independent CAD 1 million basket intervals with 0/5/10 bp assumed costs; no compounded trading strategy |
+| Targets | Henry Hub gas (log return), WTI crude (USD change), equal-weight basket of Enbridge, Suncor, Fortis and Emera (log return) |
+| Models | Historical simulation, GARCH, GJR-GARCH, seasonal regression, GRU and state-space; the last three with and without weather |
+| Weather | Lagged heating and cooling degree days observed in Toronto and Calgary |
+| Periods | 2018–2021 development, 2022–2023 tuning, 2024–2025 final evaluation |
+| Tests | Exact coverage, independence and conditional coverage for VaR; residual test for ES; paired block bootstrap for model scores; Holm adjustment |
 
-Latest-vintage data with assumed availability lags and retrospective, variable quote intervals limit historical implementability. Weather means lagged observed Toronto/Calgary heating and cooling degree days; it does not mean archived weather forecasts. The small 99% tail sample, fixed survivor basket and Gaussian parametric tails further limit inference.
+Three design choices matter most:
 
-The original 1,000-draw bootstrap could not reach the first Holm rejection thresholds. A separately recorded, **post-exposure** 19,999-draw sensitivity changes only numerical resolution: three adjusted ES-residual rejections, one adjusted score-comparison rejection, and no matched-weather rejection. Both versions remain available. See the [correction](docs/phase-5-bootstrap-addendum.md) and [supplementary results](reports/phase5-sensitivity/sensitivity_report.md).
+- **No early information.** Every input has an availability time, and a model trains only on outcomes already known at that point.
+- **Fair comparisons.** Each weather model has a twin with the same design and training budget, scored on the same dates.
+- **Errors stay visible.** The first bootstrap used too few draws to detect anything after adjustment. The original result is kept beside a [disclosed correction](docs/phase-5-bootstrap-addendum.md).
 
-**The final period is consumed.** This is a completed research pilot, with no claim of tradable alpha, regulatory approval, issuer valuation or production risk limits. A different model, feature set or instrument requires a new study boundary.
+## What this does not show
 
-## Reproduction and code
+- **It is not a trading strategy** and makes no claim of alpha. Spot prices are not investable futures.
+- **Prices and weather are revised history** with assumed release delays, not a record of what was known each day.
+- **Tail samples are small.** Two years give about five expected exceptions per asset at 99%.
+- **The 2024–2025 period is now used up.** A new model or feature needs a new test period.
 
-Public saved-result verification and synthetic tests work from a clean clone. **A full empirical refit additionally requires the exact, permissioned local provider snapshots and preserved runs**, which are not distributed. Re-downloading revised history creates a different input. The [data policy](docs/data-policy.md) explains that boundary; [experiments/pilot](experiments/pilot/) preserves the original sealed implementation, separately from release engineering fixes.
+## Code and reproduction
 
-Run `make test` for the available environment. Core-only testing skips optional research modules. To exercise the full research suite, install `requirements-ml.lock.txt` in a virtual environment and use `make test-full PYTHON=.venv/bin/python`; the release environment uses Python 3.14.2/macOS ARM64 with PyTorch 2.13.0. The archived pilot retains PyTorch 2.10.0; see the [security review](docs/security-review.md). Cross-platform byte identity is not claimed.
-
-| Location | Purpose |
+| Location | Contents |
 |---|---|
-| [src/weather_risk](src/weather_risk/) and [tests](tests/) | Ingestion, timing, models, scoring, accounting and offline tests |
-| [config](config/) | Explicit ingestion and research configurations |
-| [reports](reports/) and [notebooks](notebooks/) | Published derived results, plots and saved-result inspection |
-| [docs/research-history.md](docs/research-history.md) | Phase chronology, historical checks and original private-input workflows |
-| [docs/model-limitations.md](docs/model-limitations.md) | What the evidence supports and the next research gate |
+| [`src/weather_risk`](src/weather_risk/) | Data adapters, time alignment, models, risk measures and backtests |
+| [`tests`](tests/) | Offline unit and integration tests |
+| [`reports`](reports/) and [`notebooks`](notebooks/) | Published results and notebooks that inspect them |
+| [`docs`](docs/README.md) | Method, data policy, limitations and research history |
+| [`experiments/pilot`](experiments/pilot/) | The original sealed implementation, kept unchanged |
 
-Post-pilot vintage, prospective-protocol and futures-accounting modules have synthetic tests; they do not constitute an empirical futures backtest. The longer-history snapshot failed data validation. GPU work remains deferred. See the [extension review](docs/extensions-review.md).
+The published statistics can be checked from a clone. Refitting the models also needs the original provider data, which cannot be redistributed; see the [data policy](docs/data-policy.md). For the full test suite, install `requirements-ml.lock.txt` in a virtual environment and run `make test-full PYTHON=.venv/bin/python`.
 
-Developed with substantial OpenAI Codex assistance; [contribution and interview guidance](docs/recruiter-guide.md) separates project evidence from personal authorship claims. Original project code is available under the [MIT license](LICENSE). Provider data and third-party materials retain their own rights.
+## Authorship
+
+Built with substantial help from AI coding assistants (OpenAI Codex and Anthropic's Claude) for implementation, tests and documentation. Original code is under the [MIT license](LICENSE). Provider data and third-party materials keep their own terms.

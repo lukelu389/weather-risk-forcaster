@@ -1,4 +1,4 @@
-# Phase 5 review and interview preparation
+# Phase 5 review
 
 ## Outcome
 
@@ -28,17 +28,6 @@ The completed [supplementary analysis](../reports/phase5-sensitivity/sensitivity
 Both PNGs were visually inspected. Labels, nominal rates, risk levels, model identities, units, error bars and captions are legible, with no overlapping or clipped content. PDF bytes matched across reproductions; the PDF plots were not separately visually inspected.
 
 The coverage figure makes both undercoverage and overcoverage visible. Its exact binomial intervals assume independent exceedances and are not multiplicity-adjusted. The weather figure consistently displays candidate-minus-control quantile loss, with negative values favoring weather. Its 95% block intervals are pointwise; a visually excluded zero does not imply a Holm-adjusted discovery. Axis scales differ across assets and panels, so the line lengths should not be compared as absolute economic effects.
-
-## Three interview questions
-
-1. **Why can correct average VaR coverage still fail a backtest?**
-   Exceedances can cluster even when their overall count is near nominal. Coverage, transition dependence and conditional coverage address different aspects. We retain missing grid positions so gaps cannot create artificial adjacent exceedances. Sparse tails limit the power and reference accuracy of these diagnostics.
-
-2. **Why evaluate ES jointly with VaR, and what does a zero mean residual show?**
-   The ES identification residual uses VaR to define the tail and is interpreted jointly with quantile calibration. FZ0 is a joint VaR/ES score on the positive-ES domain. A non-rejection is not proof of calibration, particularly with few tail observations. Our original bootstrap resolution also prevented familywise rejection, which is disclosed rather than hidden.
-
-3. **How do you correct a methodological error discovered after opening the holdout?**
-   Preserve the original experiment and its artifacts, state exactly when the error was found, and record a separate fixed correction. Here only the resample count changes; all models and comparisons remain. The corrected calculation is labelled post-exposure sensitivity, not retroactively claimed as a pristine confirmatory test.
 
 ## Remaining scope
 

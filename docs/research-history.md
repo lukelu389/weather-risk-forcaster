@@ -145,7 +145,7 @@ At the Phase 4 gate, **164 tests passed with no skips**. A core-only environment
 
 One GRU with 8 hidden units (585 parameters) and one stable diagonal state-space model with 32 states (545 parameters) each have matched control/weather variants. The latter is a simple learned recurrence, not Mamba. Each input contains 21 original-grid feature snapshots. Training uses at most 756 grid rows, at least 252 matured labels, monthly refits, training-only preprocessing, and 40 full-batch Adam updates at learning rate 0.01. Seeds 1729 and 2718 have their variances averaged into a zero-mean Gaussian risk forecast. Weather ablation removes both values and missingness; architecture and training budgets remain matched. No early stopping, best-seed selection, or score-driven retuning is used.
 
-Outputs: [nine-model tuning report](../reports/phase4/ml_report.md), [phase review and three interview questions](phase-4-review.md), and [verification evidence](phase-4-verification.json). Full forecasts, design panel, fitted preprocessing, 600 tensor checkpoints, source snapshot, lock file, and hashes remain in `runs/ml-*/`.
+Outputs: [nine-model tuning report](../reports/phase4/ml_report.md), [phase review](phase-4-review.md), and [verification evidence](phase-4-verification.json). Full forecasts, design panel, fitted preprocessing, 600 tensor checkpoints, source snapshot, lock file, and hashes remain in `runs/ml-*/`.
 
 Two complete runs matched all **608 artifacts and their manifests** byte-for-byte. All 600 saved checkpoints were restored and checked at 300 ensemble fit origins; the largest relative variance difference from CSV rounding was approximately `6.13e-12`. The runs produced 12,320 neural forecast rows, 27,720 combined rows, 300 ensemble fits, and no failed/skipped forecasts. Every member reduced its training loss; this is an optimization check, not evidence of predictive skill.
 
@@ -197,14 +197,14 @@ make portfolio
 
 Fixed total interval cost budgets of 0/5/10 basis points add CAD 0/500/1,000 to realized loss, VaR and ES, leaving exceedance classifications unchanged. They are scenarios, not measured spreads or turnover. There is no compounded wealth path, strategy selection, annualization, inferred futures roll or combined USD commodity book. The adjusted equity prices remain research proxies.
 
-Two complete runs match **six artifacts and their manifests**. There are 27,162 sensitivity rows, 162 summary rows, no skipped sensitivities and 502 valid realized intervals. One missing outcome produces 54 missing realized sensitivity rows across models, levels and costs. Across all nine models, full-period mean gross 99% ES ranges from **CAD 20,122 to CAD 25,535**; these model-dependent forecasts are not a capital recommendation. Calendar-year slices are descriptive. See the [report](../reports/phase6/portfolio_report.md), [review and three interview questions](phase-6-review.md), and [verification](phase-6-verification.json).
+Two complete runs match **six artifacts and their manifests**. There are 27,162 sensitivity rows, 162 summary rows, no skipped sensitivities and 502 valid realized intervals. One missing outcome produces 54 missing realized sensitivity rows across models, levels and costs. Across all nine models, full-period mean gross 99% ES ranges from **CAD 20,122 to CAD 25,535**; these model-dependent forecasts are not a capital recommendation. Calendar-year slices are descriptive. See the [report](../reports/phase6/portfolio_report.md), [review](phase-6-review.md), and [verification](phase-6-verification.json).
 
 ## Phase 7 communication and audit artifacts
 
 - [Dashboard](../reports/phase7/dashboard/index.html): open the HTML file in a browser; embedded data work offline. Coverage and weather views retain both the sealed primary calculation and the disclosed correction. The CAD view exposes costs and calendar slices.
 - [Committee memo](../output/pdf/committee-memo.pdf), also available as [Markdown](../reports/phase7/committee-memo.md): two pages covering evidence, interpretation, limitations and the next research decision.
 - [Evaluation notebook](../notebooks/01_final_evaluation.ipynb) and [portfolio notebook](../notebooks/02_portfolio_sensitivity.ipynb): read checksummed saved outputs and construct audit tables and figures without refitting models.
-- [Phase review and three interview questions](phase-7-review.md) and [verification record](phase-7-verification.json).
+- [Phase review](phase-7-review.md) and [verification record](phase-7-verification.json).
 
 The dashboard's 42 filter combinations were checked in the browser; desktop and narrow-screen layouts were reviewed. Both memo pages were visually inspected. All eight notebook code cells executed in the research environment; Jupyter's interactive interface was not tested. Two communication builds match all five artifacts and the manifest. Reproducibility claims apply to the recorded local environment, not arbitrary platforms.
 
@@ -214,8 +214,7 @@ To rebuild these communication artifacts, use `python scripts/build_communicatio
 
 The local extensions are implemented separately from Phases 1–7. They add no
 dependencies and leave the sealed pilot unchanged. See the [extension review](extensions-review.md)
-and [verification record](extensions-verification.json) for completion status
-and three interview questions. The earlier phase-by-phase PDF records the pilot
+and [verification record](extensions-verification.json) for completion status. The earlier phase-by-phase PDF records the pilot
 before these additions; this review records the subsequent changes.
 
 | Extension | Implemented | Evidence and remaining gate |
@@ -304,7 +303,7 @@ src/weather_risk/
 scripts/                Phase 7 local dashboard, memo and notebook builder
 notebooks/              checksummed evaluation and portfolio audit notebooks
 tests/                  offline unit and integration tests
-docs/phase-*-review.md   phase decisions, limitations and interview preparation
+docs/phase-*-review.md   phase decisions and limitations
 docs/data-contract.md   source definitions and information-time assumptions
 ```
 

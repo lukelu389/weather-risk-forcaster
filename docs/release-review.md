@@ -4,7 +4,7 @@ Prepared 2026-10-17 from the supplied GitHub audit. Its suggestions were reviewe
 against the code and evidence; the audit was not treated as permission to alter
 the original study, publish private data, or claim an investment result.
 
-The release is a recruiter-facing **qualified research pilot**. Its evidence is
+The release is a **qualified research pilot**. Its evidence is
 the comparison design, tested timing and scoring rules, preserved negative
 findings, and explicit limits. The 2024–2025 final period remains consumed.
 
@@ -24,7 +24,7 @@ findings, and explicit limits. The 2024–2025 final period remains consumed.
 | F10: economic interpretation | Primary-source Fortis weather-to-cash-flow diligence bridge and clearly hypothetical arithmetic | No issuer valuation, alpha, executable futures backtest or compounded NAV claim |
 | F11: absent-period validation | Independent configurable coverage ceiling, required failure/optional warning, finite-range validation | Current live/history use 12%; archived configuration untouched |
 | F12: empty startup run folders | Metadata preflight before output-directory creation; initial artifact writes included in failure-recording lifecycle for EDA/baseline/ML/final runners | No empirical rerun or new final access |
-| F13: reviewer navigation | Short README, visible result/figure, offline commands, recruiter guide, historical workflow appendix | Detailed phase evidence remains accessible |
+| F13: reviewer navigation | Short README, visible result/figure, offline commands, historical workflow appendix | Detailed phase evidence remains accessible |
 | F14: rights, privacy and security | MIT code license, separate data policy, sanitized public manifests, actual secret/dependency audits; active PyTorch update | Original source seal and vulnerable historical dependency lock retained as provenance |
 
 The coverage policy uses whole-range approximate weekdays, weeks or months. A
@@ -71,10 +71,3 @@ The branch is prepared for review before merging. Check the latest PR-head CI
 after any subsequent commit. Any private input sharing still requires the
 relevant provider rights. GPU work, new vintages, revised targets and empirical
 futures testing belong to separate future research.
-
-## Three interview questions
-
-1. What does the public verifier establish, and what requires private input data?
-2. Why were the archived implementation and post-exposure fixes kept separate?
-3. Which result would change a financial decision, and what evidence is missing
-   before using this pilot for a risk limit or issuer valuation?

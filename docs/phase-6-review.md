@@ -1,4 +1,4 @@
-# Phase 6 review and interview preparation
+# Phase 6 review
 
 ## Outcome
 
@@ -23,14 +23,3 @@ The runner checks the pinned Phase 5 manifest and consumed artifact hashes befor
 The basket is CAD-denominated, so this calculation requires no inferred currency conversion. USD gas and WTI spot benchmarks are excluded from the monetary book: spot changes do not establish investable futures P&L, contract sizing, roll costs or an FX hedge. The fixed survivor basket, adjusted-price proxies, latest-vintage data with assumed lags, retrospective quote grid and variable interval lengths remain qualifications. The pilot covers neither 2008 nor 2014–2016.
 
 The calculation and reproduction gate is complete for this qualified pilot. [Phase 7](phase-7-review.md) communicates these preserved results. Production limits, capital approval and a trading strategy remain outside the evidence. The 2024–2025 holdout is consumed; any new feature or model requires prospective evaluation or an explicit exploratory label.
-
-## Three interview questions
-
-1. **Why can VaR be transformed into CAD directly while ES needs a new tail expectation?**
-   A monotone return-to-loss transformation maps the relevant quantile to monetary VaR. ES averages outcomes in the tail, and a nonlinear transformation does not commute with that average. We integrate the transformed normal tail or transform the full empirical sample before averaging its upper loss tail.
-
-2. **Why do the cost scenarios change reported risk but leave exceedance counts unchanged?**
-   Each scenario adds the same deterministic cost C to realized loss and its risk threshold: `L + C > VaR + C` is equivalent to `L > VaR`. This verifies the declared translation. Random, state-dependent or model-dependent costs could change calibration and require a different design.
-
-3. **What would be needed to turn this sensitivity into an executable portfolio study?**
-   Specify a prospective instrument universe, cash flows, currencies, exchange calendars, rebalancing and financing rules; obtain executable price and cost data and verified historical information sets. Then evaluate the fixed strategy on a new prospective period. Independent CAD 1 million intervals and adjusted-price proxies cannot establish compounded performance or deployment readiness.

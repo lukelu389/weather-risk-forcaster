@@ -1,4 +1,4 @@
-# Phase 1 review and interview preparation
+# Phase 1 review
 
 ## (a) Short plan
 
@@ -44,21 +44,9 @@ For exact replay, use the manifest command in the README. Equality is checked on
 6. **Data service failure or drift.** Free services can block requests, revise formats or change adjusted prices. Raw snapshots, strict parser checks and explicit failures make that visible. Yahoo's optional dependencies are version-pinned to the tested environment; future updates still need a live smoke check.
 7. **Too few tail observations.** A few years of daily data offer few 99% exceedances. Later tests require power/uncertainty discussion, not just a p-value ranking. VaR/ES functions and their unit tests are deferred together to Phase 3.
 
-## (e) What you should be able to explain
+## (e) What this phase establishes
 
-You should be able to trace one raw provider response through its checksum, canonical units, availability assumption, validation result, and inclusion/exclusion at a particular forecast cutoff. You should also distinguish reproducible software from historically valid research data, and explain why unresolved provenance restricts the claims you can make.
-
-### Interview question 1: Why isn't shifting every feature by one day enough?
-
-**Answer:** Different sources become public on different schedules. A storage measurement may be released several days after its reference date, and monthly CPI arrives after the reference month. There is also a second problem: today's historical value may incorporate a later revision. I store observation, availability and retrieval time separately, join only eligible observations, and withhold latest-vintage data by default. Verified release calendars and vintages are needed to claim a point-in-time study.
-
-### Interview question 2: How do you decide whether an extreme price is a data error?
-
-**Answer:** I distinguish hard validity constraints from statistical surprises. Invalid units, duplicate records and impossible physical values fail. Large financial jumps are flagged and checked against the original source, not automatically clipped. Negative WTI is a real example that breaks a generic positive-price rule. I preserve it and choose a later P&L definition that remains meaningful across zero.
-
-### Interview question 3: Could another researcher reproduce your result after a provider revises its history?
-
-**Answer:** Yes, for a preserved run snapshot: its manifest records the exact config, source code, runtime and response/output hashes. Cached blobs retain old responses, and replay pins the earlier hashes rather than downloading today's history. The deterministic pipeline verifies reproduced artifact hashes. That proves what computation I performed; it does not prove the snapshot was available at the original historical forecast time.
+A reviewer can trace one raw provider response through its checksum, canonical units, availability assumption, validation result, and inclusion/exclusion at a particular forecast cutoff. Reproducible software is distinct from historically valid research data, and unresolved provenance restricts the claims this phase supports.
 
 ## Stop before Phase 2
 

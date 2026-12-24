@@ -1,4 +1,4 @@
-# Phase 2 review and interview preparation
+# Phase 2 review
 
 ## Scope and protocol
 
@@ -37,17 +37,6 @@ Weather must be available by 18:00 Toronto on the calendar day before the target
 Temperature anomalies use earlier-year, same-month available observations with at least 20 valid reference rows. This is a short expanding reference, not an official climate normal. The paired moving-block bootstrap uses 20 original grid rows and 500 seeded resamples, retaining missing positions. Its intervals are pointwise and exploratory; shared seasonality, geographic mismatch, nonstationarity, and multiple comparisons limit interpretation.
 
 Before Phase 3, settle the forecast horizon and label maturity, exchange-calendar treatment, investable target conventions, older regime coverage, and vintage policy. The pilot cannot support 2008 or 2014–2016 analysis. EIA remains unverified live without a key. No decision on these issues is silently resolved by completing EDA.
-
-## Three interview questions
-
-1. **Why use dollar changes for WTI but log returns for gas and equities?**
-   Log returns require positive endpoints. Dollar changes retain WTI's negative-price episode without clipping or inventing a denominator. They have different units and are not futures-strategy returns; a later risk comparison needs explicit instrument and exposure conventions.
-
-2. **How did you prevent leakage, and what leakage remains possible?**
-   I fixed chronological development/tuning/test periods, filtered held-out values before numeric analysis, used weather availability cutoffs before both target endpoints, and built anomaly references from eligible earlier years. Mutation tests verify these boundaries. Revised historical values and assumed release times still prevent a point-in-time claim.
-
-3. **Does a nonzero weather correlation justify adding weather to the forecast model?**
-   It motivates a hypothesis, not a performance claim. These 70 exploratory comparisons share seasonality and use pointwise intervals. After the Phase 3 gate, incremental value would need chronological comparisons against the same non-weather baseline, tuning confined to the tuning protocol, and an untouched final evaluation. Reproducible EDA proves the computation can be repeated, not that weather improves prediction.
 
 ## Stop before Phase 3
 

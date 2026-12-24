@@ -1,4 +1,4 @@
-# Phase 3 review and interview preparation
+# Phase 3 review
 
 ## Scope and decisions
 
@@ -53,17 +53,6 @@ Tests cover empirical tail mass, analytic normal risks, sign/scale/translation i
 Two complete runs matched all **eight artifacts and their manifests** byte-for-byte. Saved forecasts also pass timestamp ordering, positive variance, ES ≥ VaR, and 99% ≥ 95% risk checks.
 
 Reproducibility is verified for the preserved input and installed Python 3.14.2/macOS ARM64 environment. Cross-platform identity and fresh provider reconstruction are not claimed. Preserve ignored input/run directories; hashes alone cannot recover revised source data. The Phase 1 snapshot is validated by its artifact hashes, not replayed against the now-expanded source tree.
-
-## Three interview questions
-
-1. **Why is shifting returns by one row insufficient for training eligibility?**
-   A target requires both endpoint prices, and an earlier price may be published late. The seven-calendar-day spot lag differs from equity availability. I require the latest endpoint timestamp to precede the origin and test every row individually. A basket requires every constituent endpoint. This addresses timing, while revised historical values still prevent a strict point-in-time claim.
-
-2. **Why retain missing grid positions in GARCH, and can you use a normal tail after several unknown shocks?**
-   Dropping a missing row changes the time recursion and incorrectly makes separated observations adjacent. I propagate conditional expected variance through each unknown shock. That preserves grid timing, but the resulting marginal distribution is generally a variance mixture. The normal VaR/ES is an explicit moment approximation; variance recursion alone does not establish accurate tail risk.
-
-3. **How would you tell whether weather adds value rather than repeating seasonality?**
-   I compare the same volatility/seasonal regression with and without weather, using the same matured training labels and common scored dates. Fixed preprocessing and parameters never see future labels. The tuning evidence is mixed, so I make no skill claim; formal chronological evaluation, uncertainty, and untouched final-test assessment remain later gates.
 
 ## Stop before Phase 4
 

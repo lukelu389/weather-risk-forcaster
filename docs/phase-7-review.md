@@ -1,4 +1,4 @@
-# Phase 7 review and interview preparation
+# Phase 7 review
 
 ## Outcome and artifacts
 
@@ -29,14 +29,3 @@ Notebook code cells ran sequentially in a fresh Python namespace per notebook, u
 The materials preserve the latest-vintage/assumed-lag qualification, retrospective calendar and variable intervals, sparse tail events, fixed survivor basket, absent 2008 and 2014–2016 regimes, and unresolved execution data. The local seal records an evaluation boundary but is not external preregistration. The final 2024–2025 holdout is consumed.
 
 The authorized pilot is complete through Phase 7, with local input snapshots, saved runs, dependency locks, manifests and reviews preserved. Any new architecture, feature, instrument or deployment study requires a separately defined protocol and prospective evidence. No publication, trading deployment or production approval is implied by these local artifacts.
-
-## Three interview questions
-
-1. **How would you explain the main result to a risk committee?**
-   The pipeline produces reproducible risk forecasts, but calibration weaknesses and mixed weather effects prevent a general claim that extra features improve tail risk. Present the decision, uncertainty and limitations alongside the complete model comparison. A working research system and an adequate production model are different evidentiary achievements.
-
-2. **How do you present an error discovered after final evaluation without overstating the correction?**
-   Preserve the original protocol and results, disclose the p-value resolution limitation, and label the fixed resample-count correction as post-exposure sensitivity. Show both versions and retain all hypotheses. More resamples improve numerical resolution; they do not remove exposure, sparse tails or assumptions about dependence.
-
-3. **What makes a dashboard or notebook an auditable research deliverable?**
-   Trace displayed values to hash-checked source tables, preserve the code and environment, document units and sample counts, and verify controls and execution. Record numerical, reproduction and visual checks separately. A reader should be able to reproduce the evidence and understand its limits without inferring hidden model selection or unavailable historical data.

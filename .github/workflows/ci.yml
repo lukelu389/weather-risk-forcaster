@@ -27,6 +27,8 @@ jobs:
         run: make demo PYTHON="python -S"
       - name: Verify published evidence
         run: make verify-results PYTHON="python -S"
+      - name: Results page matches published reports
+        run: python -S scripts/build_site.py --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
