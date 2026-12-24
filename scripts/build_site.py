@@ -75,8 +75,21 @@ def payload(root):
 
     red = [r for r in summary if r["worst_zone"] == "red"]
     es = [float(r["mean_es_cad"]) for r in book]
-    facts = [["0 of 18", "weather comparisons were significant after adjusting for multiple testing"],
-             [f"{len(red)} of {len(summary)}", "model and asset pairs hit Basel's red zone, all in natural gas"],
+    added = {"weather": "weather", "same_day_weather": "same-day weather", "weather_storage": "storage"}
+    comparisons = [r for r in rows(root, "multi-period", "comparisons.csv") if r["period"] == "test"]
+    main, = [r for r in comparisons if r["role"] == "primary"]
+    others = [r for r in comparisons if r["role"] == "secondary"]
+    if not (float(main["difference"]) > 0 and float(main["pvalue"]) > .05 and all(float(r["pvalue_holm"]) > .05 for r in others)):
+        raise ValueError("Multi-period results no longer support the page's headline")
+    long = [{"asset": r["asset"], "added": added[r["candidate"]], "level": float(r["confidence"]), "n": int(r["observations"]),
+             "value": float(r["difference"]), "low": float(r["ci_low"]), "high": float(r["ci_high"]), "primary": r is main,
+             "p": float(r["pvalue"] if r is main else r["pvalue_holm"])}
+            for r in comparisons if r["slice"] in ("all", "2014-2017")]
+    long_note = (f"It gives p = {float(main['pvalue']):.3f}, in the direction of weather doing worse, and is not significant. "
+                 f"None of the {len(others)} secondary comparisons is significant after adjustment.")
+
+    facts = [[f"p = {float(main['pvalue']):.2f}", "in the main gas test, where adding weather made forecasts slightly worse, not better"],
+             [f"{len(red)} of {len(summary)}", "pilot model and asset pairs hit Basel's red zone, all in natural gas"],
              [f"CAD {min(es):,.0f}–{max(es):,.0f}", "range of average 99% ES across nine models on the same CAD 1 million"]]
     if {r["asset"] for r in red} != {"henry_hub_spot"}:
         raise ValueError("Red-zone results no longer support the page's headline")
@@ -86,6 +99,7 @@ def payload(root):
                 for r in rows(root, "desk-benchmarks", "scores.csv")]
     return {"assets": ASSETS, "models": {**MODELS, **ADDED}, "facts": facts, "traffic": traffic, "windows": windows, "notes": notes,
             "coverage": coverage, "weather": weather, "worst": max(float(r["worst_realized_loss_cad"]) for r in book),
+            "long": long, "longNote": long_note,
             "cad": [{"model": r["model"], "var": float(r["mean_var_cad"]), "es": float(r["mean_es_cad"])} for r in book]}
 
 

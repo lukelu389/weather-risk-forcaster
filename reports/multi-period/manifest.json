@@ -1,0 +1,15 @@
+{
+  "artifact_root": "manifest_directory",
+  "artifacts": {
+    "comparisons.csv": "cc5ad39265207167148a1c5f83d7be2b4c61560a527a7c8668c3875597e26e8b",
+    "confidence_sets.csv": "bda60a0b6c49548ebfc5ca014e3bd1f4c192c58513c152b1ba595313710b145c",
+    "delay_comparisons.csv": "d4299d92fec86c7524be1aadf30180bb48f7c46aafadd2baaa69614c59d05327",
+    "delay_scores.csv": "2d229a632e3da93e9e3e436ff0d948c42fd1652f6c4255399d2843ec127b438e",
+    "multi_period_report.md": "99522618174e64922b776f4a494e05ac5a2cb6ad3c41f109e0961b2196129413",
+    "scores.csv": "8461f14be403d71bb921d0f883984d027530a950c68508d6ae7131157e357120"
+  },
+  "config_sha256": "3b7b024c5106636dfe026ddcd029a7cd0dfd2918d6aff70b6627c9d524198266",
+  "manifest_kind": "published_subset",
+  "scope": "Primary test on 2009-2017 Henry Hub gas; other test-period results are secondary; 2018-2025 is descriptive.",
+  "status": "passed"
+}

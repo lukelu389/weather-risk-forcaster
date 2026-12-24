@@ -1,13 +1,13 @@
 # Model limitations and research decision
 
-The defensible conclusion is narrow: this pilot does not establish a general benefit from its lagged Toronto/Calgary weather features. It also finds material calibration weaknesses. A reproducible forecast can still be a poor risk forecast.
+The defensible conclusion is narrow: neither the pilot nor the later multi-period study establishes a benefit from weather inputs. It also finds material calibration weaknesses. A reproducible forecast can still be a poor risk forecast.
 
 ## Information set and target
 
 - **Revised history:** live adapters use latest-vintage data and assumed release lags. Lagging revised values does not reconstruct what was known historically. Revision-aware extension tests do not retroactively certify the pilot.
 - **Retrospective horizons:** targets use the observed quote grid and variable intervals of up to four calendar days. Missing quotes and their endpoints are known retrospectively; this is not a fixed next-session executable forecast contract.
 - **Weather scope:** two cities' observed heating/cooling degree days are coarse proxies. The experiment does not test service-territory loads, demand-weighted national weather, forecast revisions, hurricanes or supply outages. Failure here cannot establish that weather has no economic value.
-- **Universe and regimes:** four surviving Canadian equities are a selected basket. The primary experiment omits 2008 and 2014–2016. Later history staging failed validation and was not used to extend the model evaluation.
+- **Universe and regimes:** four surviving Canadian equities are a selected basket. The primary experiment omits 2008 and 2014–2016. The later [multi-period study](../reports/multi-period/multi_period_report.md) covers those years with US gas-demand cities and storage, starting where the data are usable: 2009 for gas and 2008 for oil and equities. It also found no weather gain.
 
 The [original protocol](phase-5-protocol.md) fixes these definitions. Current release fixes improve software validation and reviewability; they do not change the archived empirical findings.
 
@@ -33,4 +33,4 @@ The CAD analysis resets a CAD 1 million equal-weight basket each interval. Addin
 
 The [issuer bridge](financial-context.md) explains how weather can enter business diligence. Portfolio return VaR does not estimate issuer cash flow, covenant headroom or enterprise value.
 
-Before a further empirical study: resolve input-quality failures; verify historical releases and instrument calendars; freeze a fixed prospective target and evaluation protocol; retain enough data for meaningful tail inference. GPU scale is not the binding limitation. The consumed 2024–2025 period must remain labelled as such.
+Before a further empirical study: verify historical releases and instrument calendars; freeze a fixed prospective target and evaluation protocol; retain enough data for meaningful tail inference. GPU scale is not the binding limitation. All years from 2008 to 2025 are now consumed and must remain labelled as such.

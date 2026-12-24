@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weather and energy tail risk</title>
-<meta name="description" content="Nine VaR and Expected Shortfall models for gas, oil and Canadian energy equities, tested on 2024–2025 data with and without weather inputs.">
+<meta name="description" content="VaR and Expected Shortfall models for gas, oil and Canadian energy equities, tested on 2008–2025 data with and without weather inputs.">
 <style>
 :root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--muted:#5c5c5c;--grid:#e7e7e7;--axis:#c2c2c2;--series:#257de0;--wash:#257de01a;--green:#dff0e3;--green-ink:#0b5a2a;--amber:#fdebc8;--amber-ink:#6b4200;--red:#f8d3d0;--red-ink:#8a1512}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--muted:#a6a6a6;--grid:#303030;--axis:#474747;--series:#338ced;--wash:#338ced26;--green:#12351f;--green-ink:#9fe0b4;--amber:#40300d;--amber-ink:#f7cf7d;--red:#4a1b1a;--red-ink:#ffb7b2}}
@@ -39,14 +39,23 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--grid);font-si
 </head>
 <body><main>
 <header>
-<h1>Does weather data improve energy risk forecasts? This test found no reliable gain.</h1>
-<p class="lead">Nine models forecast Value at Risk (VaR) and Expected Shortfall (ES) for natural gas, crude oil and a basket of Canadian energy and utility stocks. Three pairs of models differ only in whether they see weather. All were fixed before being scored on 2024–2025.</p>
-<p><a href="__REPO__">Code and method on GitHub</a> · <a href="__REPO__/blob/main/output/pdf/committee-memo.pdf">Two-page committee memo</a></p>
+<h1>Does weather data improve energy risk forecasts? Two studies found no reliable gain.</h1>
+<p class="lead">I forecast Value at Risk (VaR) and Expected Shortfall (ES) for natural gas, crude oil and a basket of Canadian energy and utility stocks, with and without weather. A pilot scored nine models on 2024–2025. A second study, planned before it was run, tested 2008–2017.</p>
+<p><a href="__REPO__">Code and method on GitHub</a> · <a href="__REPO__/blob/main/output/pdf/committee-memo.pdf">Two-page pilot memo</a></p>
 <dl class="facts" id="facts"></dl>
 </header>
 
+<section aria-labelledby="h-long"><h2 id="h-long">The main test: a longer history, one hypothesis</h2>
+<p>The second study asked whether weather in Chicago, New York and Houston improves gas risk forecasts over 2009–2017. It did not. Each row shows the change in the joint VaR and ES score when an input is added to the same model. Left of zero, the input helped.</p>
+<div class="controls"><fieldset id="long-level"><legend>Confidence</legend></fieldset></div>
+<div id="long"></div>
+<p class="note">Bars are 95% block-bootstrap intervals for each comparison alone. The main test is gas with weather at 97.5%. <span id="long-note"></span> “Same-day weather” uses the weather that actually occurred, which no real forecast could know.</p>
+<details><summary>Show as a table</summary><div class="scroll" id="long-table"></div></details>
+<p style="margin-top:18px"><a href="__REPO__/blob/main/reports/multi-period/multi_period_report.md">Full study report</a></p>
+</section>
+
 <section aria-labelledby="h-basel"><h2 id="h-basel">Would a bank's backtest accept these models?</h2>
-<p>Banks count the days when losses exceed 99% VaR over about a year. Under Basel's traffic-light zones, 0–4 exceptions is green, 5–9 is amber and 10 or more is red. The charts show that count for every rolling window of 250 observations.</p>
+<p>Banks count the days when losses exceed 99% VaR over about a year. Under Basel's traffic-light zones, 0–4 exceptions is green, 5–9 is amber and 10 or more is red. The charts show that count for every rolling window of 250 observations in the pilot.</p>
 <div class="controls"><fieldset id="asset"><legend>Asset</legend></fieldset></div>
 <div class="multiples" id="rolling"></div>
 <p class="note" id="rolling-note" style="margin-top:18px"></p>
@@ -54,14 +63,14 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--grid);font-si
 </section>
 
 <section aria-labelledby="h-cov"><h2 id="h-cov">How often did losses exceed VaR?</h2>
-<p>A well-calibrated 99% VaR is exceeded on 1% of days. Too many exceptions means risk was understated. Too few means it was overstated, which could tie up capital.</p>
+<p>These are pilot results for 2024–2025. A well-calibrated 99% VaR is exceeded on 1% of days. Too many exceptions means risk was understated. Too few means it was overstated, which could tie up capital.</p>
 <div class="controls"><fieldset id="cov-asset"><legend>Asset</legend></fieldset><fieldset id="cov-level"><legend>Confidence</legend></fieldset></div>
 <div id="coverage"></div>
 <p class="note">Bars are 95% exact binomial intervals. They assume exceptions are independent, which clustered losses violate. Models marked * are standard risk-desk benchmarks added after the evaluation.</p>
 <details><summary>Show as a table</summary><div class="scroll" id="coverage-table"></div></details>
 </section>
 
-<section aria-labelledby="h-weather"><h2 id="h-weather">What did weather add?</h2>
+<section aria-labelledby="h-weather"><h2 id="h-weather">What did weather add in the pilot?</h2>
 <p>Each row compares a model with weather against the same model without it. The measure is the change in average quantile loss, the standard score for a VaR forecast. Left of zero, weather helped. On the equity basket, all three models scored worse with it over the full period.</p>
 <div class="controls"><fieldset id="wx-season"><legend>Period</legend></fieldset><fieldset id="wx-level"><legend>Confidence</legend></fieldset></div>
 <div id="weather"></div>
@@ -80,8 +89,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--grid);font-si
 <ul>
 <li><strong>It is not a trading strategy.</strong> There is no alpha claim, and spot prices are not investable futures.</li>
 <li><strong>Data are revised history.</strong> Release delays are assumed, so this is not proof of what was knowable on each day.</li>
-<li><strong>Weather is a narrow proxy.</strong> It means observed Toronto and Calgary heating and cooling degree days, not weather forecasts.</li>
-<li><strong>Tail samples are small.</strong> Two years give about five expected exceptions per asset at 99%.</li>
+<li><strong>Weather is a narrow proxy.</strong> It means observed heating and cooling degree days in a few cities, not weather forecasts.</li>
+<li><strong>Tail samples are small.</strong> The pilot has about five expected exceptions per asset at 99%. The longer study has 22 to 25.</li>
 <li><strong>The Basel view was added afterwards.</strong> It describes saved results and is not a regulatory backtest.</li>
 </ul>
 <p><a href="__REPO__/blob/main/docs/model-limitations.md">Full limitations</a></p>
@@ -124,12 +133,12 @@ function drawRolling(){
  $("rolling-note").textContent=D.notes[asset]+" Dashed lines mark the amber (5) and red (10) thresholds. A correct model expects 2.5.";
  table("rolling-table",["Model","Exceptions / scored","Peak window","Peak zone","Last window","Last zone"],rows.map(r=>[D.models[r.model],`${r.exceptions} / ${r.scored}`,n(r.worst),zoneOf(r.worst),n(r.last),zoneOf(r.last)]));
 }
-function intervals(target,rows,{ref,refLabel,fmt,label}){
+function intervals(target,rows,{ref,refLabel,fmt,label,unit="%"}){
  const wide=$(target).clientWidth>620,W=wide?980:420,L=wide?250:12,R=wide?70:58,row=wide?34:52,T=26,H=T+rows.length*row+26;
  const lo=Math.min(ref,...rows.map(r=>r.low)),hi=Math.max(ref,...rows.map(r=>r.high)),pad=(hi-lo)*.04,a=lo<0?lo-pad:0,b=hi+pad,x=v=>L+(W-L-R)*(v-a)/(b-a);
  const s=S("svg",{viewBox:`0 0 ${W} ${H}`,role:"group","aria-label":label});
  const raw=(b-a)/(wide?6:4),mag=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(k=>k*mag).find(k=>k>=raw);
- for(let v=Math.ceil(a/step)*step;v<=b;v+=step)s.append(S("line",{x1:x(v),x2:x(v),y1:T,y2:H-24,stroke:"var(--grid)"}),S("text",{x:x(v),y:H-6,"text-anchor":"middle"},n(Math.abs(v)<step/1e6?0:v,step<1?1:0)+"%"));
+ for(let v=Math.ceil(a/step)*step;v<=b;v+=step)s.append(S("line",{x1:x(v),x2:x(v),y1:T,y2:H-24,stroke:"var(--grid)"}),S("text",{x:x(v),y:H-6,"text-anchor":"middle"},n(Math.abs(v)<step/1e6?0:v,step<.1?2:step<1?1:0)+unit));
  s.append(S("line",{x1:x(ref),x2:x(ref),y1:T-4,y2:H-24,stroke:"var(--muted)","stroke-width":1.5,"stroke-dasharray":"6 4"}),S("text",{x:x(ref),y:T-10,"text-anchor":x(ref)<L+60?"start":"middle"},refLabel));
  rows.forEach((r,i)=>{const mid=T+i*row+(wide?row/2:row*.66);
   s.append(wide?S("text",{x:0,y:mid+4,class:"name"},r.name):S("text",{x:L,y:mid-14,class:"name"},r.name));
@@ -147,6 +156,12 @@ function drawWeather(){
  intervals("weather",rows,{ref:0,refLabel:"No change",fmt:signed,label:"Change in quantile loss from adding weather"});
  $("wx-note").textContent=season==="all"?"After adjusting for all 165 planned comparisons, no weather effect is statistically significant.":"The seasonal split was added after the evaluation. After adjusting for its 54 comparisons, no gain is significant in either season. The gas regression is significantly worse with weather in summer at 97.5% and 99%.";
  table("weather-table",["Comparison","Change in loss","95% interval","Adjusted p-value"],rows.map(r=>[r.name,signed(r.value),`${signed(r.low)} to ${signed(r.high)}`,n(r.p,2)]))}
+function drawLong(){
+ const level=Number(chosen("long-level")),score=v=>(v>0?"+":v<0?"−":"")+n(Math.abs(v),3),p=r=>r.primary?`Main test, p-value ${n(r.p,3)}`:`Adjusted p-value ${n(r.p,2)}`;
+ const rows=D.long.filter(r=>r.level===level).map(r=>({...r,name:`${D.assets[r.asset]}: ${r.added}`,extra:p(r)+`\n${n(r.n)} observations`}));
+ intervals("long",rows,{ref:0,refLabel:"No change",fmt:score,label:"Change in joint VaR and ES score from adding each input",unit:""});
+ $("long-note").textContent=D.longNote;
+ table("long-table",["Comparison","Observations","Change in score","95% interval","Test"],rows.map(r=>[r.name,n(r.n),score(r.value),`${score(r.low)} to ${score(r.high)}`,p(r)]))}
 function drawCad(){
  const rows=[...D.cad].sort((a,b)=>b.es-a.es),wide=$("cad").clientWidth>620,W=wide?980:420,L=wide?250:0,row=wide?34:50,H=rows.length*row,max=rows[0].es,x=v=>(W-L-80)*v/max;
  const s=S("svg",{viewBox:`0 0 ${W} ${H}`,role:"group","aria-label":"Average 99% Expected Shortfall by model"});
@@ -158,8 +173,8 @@ function drawCad(){
  table("cad-table",["Model","Average 99% VaR (CAD)","Average 99% ES (CAD)"],rows.map(r=>[D.models[r.model],n(r.var),n(r.es)]))}
 D.facts.forEach(([value,text])=>{const d=el("div");d.append(el("dt",{},value),el("dd",{},text));$("facts").append(d)});
 const assets=Object.entries(D.assets),levels=[["0.99","99%"],["0.975","97.5%"],["0.95","95%"]],seasons=[["all","Full period"],["winter","Winter (Nov–Mar)"],["summer","Summer (Apr–Oct)"]];
-options("asset",assets,drawRolling);options("cov-asset",assets,drawCoverage);options("cov-level",levels,drawCoverage);options("wx-season",seasons,()=>{if(chosen("wx-season")==="all"&&chosen("wx-level")==="0.975")document.querySelector('input[name="wx-level"]').checked=true;drawWeather()});options("wx-level",levels,()=>{if(chosen("wx-season")==="all"&&chosen("wx-level")==="0.975")document.querySelector('input[name="wx-season"][value="winter"]').checked=true;drawWeather()});
-const responsive=()=>{drawCoverage();drawWeather();drawCad()};
+options("asset",assets,drawRolling);options("cov-asset",assets,drawCoverage);options("cov-level",levels,drawCoverage);options("long-level",[["0.975","97.5%"],["0.95","95%"],["0.99","99%"]],drawLong);options("wx-season",seasons,()=>{if(chosen("wx-season")==="all"&&chosen("wx-level")==="0.975")document.querySelector('input[name="wx-level"]').checked=true;drawWeather()});options("wx-level",levels,()=>{if(chosen("wx-season")==="all"&&chosen("wx-level")==="0.975")document.querySelector('input[name="wx-season"][value="winter"]').checked=true;drawWeather()});
+const responsive=()=>{drawLong();drawCoverage();drawWeather();drawCad()};
 drawRolling();responsive();let width=innerWidth;addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;responsive()}});
 </script>
 </body></html>
