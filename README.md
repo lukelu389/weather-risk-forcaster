@@ -40,7 +40,7 @@ I chose it after seeing the results, so this ranking is descriptive, and most di
 
 ## Explore the results
 
-Clone the repository and open [`docs/index.html`](docs/index.html) in a browser. It is one self-contained interactive page and needs no server.
+Clone the repository and open [`docs/index.html`](docs/index.html) in a browser. It is one self-contained interactive page and needs no server. 
 
 With Python 3.11+ and `make`, these commands use only the standard library. They need no API keys or data downloads:
 
