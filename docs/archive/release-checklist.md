@@ -25,7 +25,7 @@ The core and public-evidence paths also run on Linux. New platform claims requir
 
 1. Review the staged diff and commit only source, tests, configuration, documentation,
    curated derived evidence, plots, and the committee memo. Keep the provider inputs,
-   local environments and scratch output private. Review the [data policy](data-policy.md).
+   local environments and scratch output private. Review the [data policy](../data-policy.md).
 2. Run the core demo, public evidence verification and full research test suite.
    Record actual counts and environment in the release notes; do not treat skipped
    optional modules as a full research-suite pass.

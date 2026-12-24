@@ -7,7 +7,7 @@ The [MIT license](../LICENSE) applies to original project code and documentation
 - Original source, tests, configurations and dependency locks.
 - Derived aggregate research tables, figures, committee materials and public verification evidence.
 - A labelled synthetic demonstration generated locally by `make demo`.
-- An original implementation snapshot in [experiments/pilot](../experiments/pilot/), including the frozen protocol and seal.
+- An original implementation snapshot in [experiments/pilot](../experiments/pilot), including the frozen protocol and seal.
 
 Raw provider responses, empirical observation panels, full local model runs, neural checkpoints, credentials and virtual environments are excluded. The repository's published results are research summaries; they should not be used to reconstruct or redistribute provider datasets. Source archives must be built from the reviewed Git tree, not by zipping an entire working directory.
 
@@ -25,7 +25,7 @@ The saved-result verifier is not a raw-data reconstruction, independent provider
 
 The original empirical input is pinned to `runs/live-20261013T183642.101447Z/`. Its `observations.csv`, `config.json`, `validation.json` and `manifest.json` are bound by the archived Phase 5 seal. Later workflows also pin earlier model-run artifacts through their configurations. These local inputs are absent from the release; obtain and share them only where provider terms and applicable permissions allow. A reviewer should not be expected to possess them merely to inspect the published findings.
 
-The original seal and source are preserved in `experiments/pilot/`. Release engineering corrections are outside that original scientific snapshot. Restoring authorized data must match the recorded checksums; changing a hash or resealing after exposure would not reproduce the original experiment. Current `live` downloads can contain revisions and are new data snapshots, even for the same requested dates. Full refits belong in a separate private working directory restored from the archived implementation and exact bundle. Consult the historical [phase workflows](research-history.md) for their recorded requirements.
+The original seal and source are preserved in `experiments/pilot/`. Release engineering corrections are outside that original scientific snapshot. Restoring authorized data must match the recorded checksums; changing a hash or resealing after exposure would not reproduce the original experiment. Current `live` downloads can contain revisions and are new data snapshots, even for the same requested dates. Full refits belong in a separate private working directory restored from the archived implementation and exact bundle. Consult the historical [phase workflows](archive/research-history.md) for their recorded requirements.
 
 ## Acquisition and credentials
 

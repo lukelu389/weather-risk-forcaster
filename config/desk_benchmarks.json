@@ -1,0 +1,15 @@
+{
+  "input_run": "runs/evaluation-20261014T172855.647818Z",
+  "design_panel_sha256": "e5c8cb4f6cb5f1b52c8befe461ac3556f9c765de47b3f86991a4709f9568482c",
+  "forecasts_sha256": "5231450b7b938ea455e7bf37c88b4f353bdbba2957ffb00ba10a74b9bd55ef75",
+  "ewma_decay": 0.94,
+  "short_window": 250,
+  "train_window": 756,
+  "minimum_train": 252,
+  "confidences": [0.95, 0.975, 0.99],
+  "winter_months": [11, 12, 1, 2, 3],
+  "bootstrap_seed": 1729,
+  "bootstrap_block_length": 20,
+  "bootstrap_replications": 19999,
+  "bootstrap_minimum_observations": 100
+}

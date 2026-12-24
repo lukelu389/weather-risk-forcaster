@@ -4,13 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weather-risk-forecaster"
-version = "0.1.0"
+version = "0.2.0"
 description = "Auditable weather and energy tail-risk research with reproducible model comparisons"
 requires-python = ">=3.11"
+readme = "README.md"
+license = {file = "LICENSE"}
 dependencies = []
 
 [project.optional-dependencies]
+# Exact versions used for the published results are in the requirements-*.lock.txt files.
+eda = ["numpy>=2", "pandas>=2", "matplotlib>=3.8"]
+baselines = ["weather-risk-forecaster[eda]", "scipy>=1.12"]
+ml = ["weather-risk-forecaster[baselines]", "torch>=2.10"]
 market = ["yfinance==0.2.66"]
+
+[project.urls]
+Repository = "https://github.com/lukelu389/weather-risk-forcaster"
 
 [project.scripts]
 weather-risk = "weather_risk.pipeline:main"

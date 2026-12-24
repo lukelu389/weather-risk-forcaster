@@ -6,7 +6,7 @@ Phase 6 translates the preserved basket forecasts into an explicit CAD sensitivi
 
 Two complete runs matched **six artifacts and their manifests** byte-for-byte. They produced **27,162 sensitivity rows** from **9,054 original basket forecast rows**, with **162 summary rows** across models, confidence levels, costs and calendar periods. There are **502 scored intervals** per full-period model/confidence combination, no skipped sensitivities, and 54 rows with missing realized losses. Those 54 rows represent one original missing realization repeated across nine models, two confidence levels and three cost budgets; they are not 54 distinct dates. The expanded full suite passed **230 tests with no skips**.
 
-The [verification record](phase-6-verification.json), [portfolio report](../reports/phase6/portfolio_report.md), [complete summary](../reports/phase6/summary.csv) and [fixed configuration](../config/portfolio.json) preserve the evidence. Reproduce with `make portfolio` in the locked research environment and retain the pinned Phase 5 run. A fresh checkout without the ignored source run cannot reproduce the empirical calculation.
+The [verification record](phase-6-verification.json), [portfolio report](../../reports/phase6/portfolio_report.md), [complete summary](../../reports/phase6/summary.csv) and [fixed configuration](../../config/portfolio.json) preserve the evidence. Reproduce with `make portfolio` in the locked research environment and retain the pinned Phase 5 run. A fresh checkout without the ignored source run cannot reproduce the empirical calculation.
 
 ## Method and findings
 

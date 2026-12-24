@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: Weather and energy tail risk
+type: software
+authors:
+  - alias: lukelu389
+license: MIT
+repository-code: https://github.com/lukelu389/weather-risk-forcaster

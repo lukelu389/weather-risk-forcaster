@@ -30,7 +30,7 @@ Loss is `−target`. Gaussian VaR/ES uses zero mean and the predicted variance f
 
 The pilot produces **15,400 forecast rows**, counting both confidence levels, and **300 successful model fits** with no failed or skipped forecasts. Common scored dates are **478** each for gas and WTI and **498** for the basket. No parameter was changed based on these scores.
 
-Selected comparisons from [the complete tuning report](../reports/phase3/baseline_report.md):
+Selected comparisons from [the complete tuning report](../../reports/phase3/baseline_report.md):
 
 | Asset | Seasonal / weather 95% quantile loss | Seasonal / weather 99% quantile loss | Seasonal / weather QLIKE |
 |---|---:|---:|---:|

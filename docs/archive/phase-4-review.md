@@ -33,7 +33,7 @@ The two predicted variances are averaged and converted to zero-mean Gaussian 95%
 
 The runner validates the pinned Phase 3 forecast artifacts and protocol before combining all **nine models**. Scores use common valid dates within each asset/confidence: **478** each for gas and WTI and **498** for the basket. Lower scores are better within an asset; target units prevent comparisons of absolute scores across assets.
 
-Selected 95% quantile-loss results from the [complete report](../reports/phase4/ml_report.md):
+Selected 95% quantile-loss results from the [complete report](../../reports/phase4/ml_report.md):
 
 | Asset | GRU control / weather | State-space control / weather |
 |---|---:|---:|
@@ -51,7 +51,7 @@ Two full runs produced **608 byte-identical artifacts and identical manifests**,
 
 All 600 checkpoints were restored to verify 300 ensemble predictions at fit origins. The maximum relative variance difference from the rounded saved design CSV was **6.13e-12**. Forecast checks confirm positive variance, ES at least VaR, and training availability no later than the forecast origin. The final period remained unread during this verification.
 
-Install `requirements-ml.lock.txt`, run `make test PYTHON=.venv/bin/python`, then `make ml`. Preserve both the pinned Phase 1 input run and Phase 3 baseline run. The [README](../README.md#reproduce-phase-4-sequence-models) includes a two-run hash comparison; [phase-4-verification.json](phase-4-verification.json) records the artifacts, test hashes, checkpoint checks and environment. Reproducibility is established for the preserved input and installed Python 3.14.2/macOS ARM64 CPU environment, not across hardware, platforms or fresh provider downloads.
+Install `requirements-ml.lock.txt`, run `make test PYTHON=.venv/bin/python`, then `make ml`. Preserve both the pinned Phase 1 input run and Phase 3 baseline run. The [README](../../README.md#reproduce-phase-4-sequence-models) includes a two-run hash comparison; [phase-4-verification.json](phase-4-verification.json) records the artifacts, test hashes, checkpoint checks and environment. Reproducibility is established for the preserved input and installed Python 3.14.2/macOS ARM64 CPU environment, not across hardware, platforms or fresh provider downloads.
 
 ## Next gate
 

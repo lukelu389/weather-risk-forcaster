@@ -4,11 +4,11 @@
 
 The communication artifacts are built from verified, preserved Phase 5 primary results, the separately disclosed bootstrap sensitivity, and the Phase 6 CAD summary. They introduce no model fitting, forecast selection or trading-performance calculation.
 
-- [Local dashboard](../reports/phase7/dashboard/index.html): coverage diagnostics, matched weather comparisons and CAD basket sensitivities, with asset, confidence, inference-version, cost and calendar-period controls where applicable. The data are embedded in the HTML; no external data service is needed to view the results.
-- [Two-page committee memo](../output/pdf/committee-memo.pdf), with an [editable Markdown counterpart](../reports/phase7/committee-memo.md): the decision, evidence, correction, monetary interpretation and material limitations.
-- [Final-evaluation audit notebook](../notebooks/01_final_evaluation.ipynb) and [portfolio-sensitivity notebook](../notebooks/02_portfolio_sensitivity.ipynb): inspect saved, hash-checked tables and reproduce their displays and declared invariants. These are audit notebooks, not another untouched evaluation.
+- [Local dashboard](../../reports/phase7/dashboard/index.html): coverage diagnostics, matched weather comparisons and CAD basket sensitivities, with asset, confidence, inference-version, cost and calendar-period controls where applicable. The data are embedded in the HTML; no external data service is needed to view the results.
+- [Two-page committee memo](../../output/pdf/committee-memo.pdf), with an [editable Markdown counterpart](../../reports/phase7/committee-memo.md): the decision, evidence, correction, monetary interpretation and material limitations.
+- [Final-evaluation audit notebook](../../notebooks/01_final_evaluation.ipynb) and [portfolio-sensitivity notebook](../../notebooks/02_portfolio_sensitivity.ipynb): inspect saved, hash-checked tables and reproduce their displays and declared invariants. These are audit notebooks, not another untouched evaluation.
 
-The [communication manifest](../reports/phase7/manifest.json) records the five output hashes, the builder and dashboard-template hashes, and the consumed report manifests, seal, first-access record and correction addendum. The builder is `scripts/build_communication.py`; PDF authoring uses ReportLab in the document runtime, separately from the locked research environment. Numerical research dependencies and sealed source remain unchanged.
+The [communication manifest](../../reports/phase7/manifest.json) records the five output hashes, the builder and dashboard-template hashes, and the consumed report manifests, seal, first-access record and correction addendum. The builder is `scripts/build_communication.py`; PDF authoring uses ReportLab in the document runtime, separately from the locked research environment. Numerical research dependencies and sealed source remain unchanged.
 
 ## Communication decisions
 

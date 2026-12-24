@@ -19,6 +19,8 @@ from weather_risk.traffic_light import ASSETS, MODELS  # noqa: E402
 REPO = "https://github.com/lukelu389/weather-risk-forcaster"
 PAIRS = {"weather_variance": ("seasonal_variance", "Regression"),
          "gru_weather": ("gru_control", "GRU"), "ssm_weather": ("ssm_control", "State-space")}
+ADDED = {"historical_250": "Historical, 250 days*", "ewma": "EWMA (RiskMetrics)*",
+         "garch_t": "GARCH, Student-t*", "garch_fhs": "GARCH, filtered hist. sim.*"}
 
 
 def rows(root, folder, name):
@@ -57,11 +59,19 @@ def payload(root):
             for r in pairs:
                 if (r["asset"], r["candidate"], r["reference"], r["metric"]) == (asset, candidate, control, "quantile_loss"):
                     scale = 100 / loss[asset, control, r["confidence"]]
-                    weather.append({"asset": asset, "pair": label, "level": float(r["confidence"]),
+                    weather.append({"asset": asset, "pair": label, "level": float(r["confidence"]), "season": "all",
                                     "value": float(r["mean"]) * scale, "low": float(r["ci_low"]) * scale,
                                     "high": float(r["ci_high"]) * scale, "p": float(r["pvalue_holm"])})
     if len(weather) != 18 or any(r["p"] < .05 for r in weather):
         raise ValueError("Weather comparisons no longer support the page's headline")
+
+    for r in rows(root, "desk-benchmarks", "paired_comparisons.csv"):
+        if r["family"] == "weather":
+            weather.append({"asset": r["asset"], "pair": PAIRS[r["candidate"]][1], "level": float(r["confidence"]), "season": r["season"],
+                            "value": float(r["change_pct"]), "low": float(r["ci_low_pct"]), "high": float(r["ci_high_pct"]),
+                            "p": float(r["pvalue_holm"])})
+    if any(r["p"] < .05 and r["value"] < 0 for r in weather):
+        raise ValueError("Seasonal comparisons no longer support the page's headline")
 
     red = [r for r in summary if r["worst_zone"] == "red"]
     es = [float(r["mean_es_cad"]) for r in book]
@@ -70,10 +80,11 @@ def payload(root):
              [f"CAD {min(es):,.0f}–{max(es):,.0f}", "range of average 99% ES across nine models on the same CAD 1 million"]]
     if {r["asset"] for r in red} != {"henry_hub_spot"}:
         raise ValueError("Red-zone results no longer support the page's headline")
-    coverage = [{"asset": r["asset"], "model": r["model"], "level": float(r["confidence"]), "k": int(r["exceedances"]),
-                 "n": int(r["common_scored_rows"]), "value": 100 * float(r["exceedance_rate"]),
-                 "low": 100 * float(r["coverage_ci_low"]), "high": 100 * float(r["coverage_ci_high"])} for r in scores]
-    return {"assets": ASSETS, "models": MODELS, "facts": facts, "traffic": traffic, "windows": windows, "notes": notes,
+    coverage = [{"asset": r["asset"], "model": r["model"], "level": float(r["confidence"]), "k": int(r["exceptions"]),
+                 "n": int(r["scored"]), "value": 100 * float(r["rate"]),
+                 "low": 100 * float(r["rate_ci_low"]), "high": 100 * float(r["rate_ci_high"])}
+                for r in rows(root, "desk-benchmarks", "scores.csv")]
+    return {"assets": ASSETS, "models": {**MODELS, **ADDED}, "facts": facts, "traffic": traffic, "windows": windows, "notes": notes,
             "coverage": coverage, "weather": weather, "worst": max(float(r["worst_realized_loss_cad"]) for r in book),
             "cad": [{"model": r["model"], "var": float(r["mean_var_cad"]), "es": float(r["mean_es_cad"])} for r in book]}
 

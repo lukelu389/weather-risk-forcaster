@@ -44,7 +44,7 @@ or headline calibration table was regenerated to improve a finding.
 The public verifier recomputes 54 coverage rows from 27,882 categorical events,
 checks preserved source and public artifact hashes, and recomputes saved-p-value
 Holm adjustments. It does not regenerate ES bootstrap draws or validate private
-realized prices. [Evidence documentation](../evidence/README.md) specifies this
+realized prices. [Evidence documentation](../../evidence/README.md) specifies this
 boundary and the publication transformations.
 
 The original protocol seal and first-access record remain byte-identical.

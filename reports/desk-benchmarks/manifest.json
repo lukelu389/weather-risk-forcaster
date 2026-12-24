@@ -1,0 +1,15 @@
+{
+  "artifact_root": "manifest_directory",
+  "artifacts": {
+    "desk_benchmarks_report.md": "42ab9f0d0954ab55a750539cb432bdaadef9ce74a128c338e420f7d81e1169e7",
+    "exceptions_99.csv": "fb559634c828b02d6b5754606f0c491b37b46b61342a94439e19c661c19e3f45",
+    "paired_comparisons.csv": "0ad2ce3261e9ebef48d3a7fc6a254aaf0b18344d908f737b98da8f79102cb93f",
+    "scores.csv": "d85d20c224b16f59afb9837bbe333f12a0fac3b6aebf0e3596950cf84c97ad7d",
+    "tail_fits.csv": "901e8ff23146b5a19f22e640361a2f0aaa58584181452a4a8cabb06c2320c013"
+  },
+  "config_sha256": "93abd0bffb1a67ffbdb13af0171ed8eb1fe91ec818318c5e17a35a711bdfcc07",
+  "manifest_kind": "published_subset",
+  "maximum_relative_gap_to_sealed_forecasts": 6.48e-12,
+  "scope": "Exploratory benchmarks on the consumed 2024-2025 period; no confirmatory claim.",
+  "status": "passed"
+}

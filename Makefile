@@ -1,7 +1,7 @@
 PYTHON ?= python3
 export PYTHONPATH := src
 
-.PHONY: test demo reproduce live live-smoke eda baselines ml evaluate sensitivity portfolio history verify-results traffic-light site test-full package-source
+.PHONY: test demo reproduce live live-smoke eda baselines ml evaluate sensitivity portfolio history verify-results traffic-light desk-benchmarks site test-full package-source
 test:
 	$(PYTHON) scripts/run_tests.py
 
@@ -44,6 +44,10 @@ verify-results:
 
 traffic-light:
 	$(PYTHON) -m weather_risk.traffic_light
+
+# Needs the research environment and the private sealed evaluation run.
+desk-benchmarks:
+	$(EDA_PYTHON) -m weather_risk.desk_benchmarks
 
 # Rebuild docs/index.html from the published reports.
 site: traffic-light

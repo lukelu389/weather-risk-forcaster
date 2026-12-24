@@ -67,7 +67,7 @@ are retained. No threshold was relaxed, no nonpositive price was converted into
 a valid price, and no missing date was filled. The final reproducible manifest
 has `status: validation_failed`; the command returns exit status 1 even when the
 replay matches. Acquisition/parser errors separately save `status: failed`.
-See the [complete coverage report](../reports/extensions/history_report.md).
+See the [complete coverage report](../../reports/extensions/history_report.md).
 
 ## What still requires inputs or a research decision
 
@@ -78,15 +78,15 @@ See the [complete coverage report](../reports/extensions/history_report.md).
 2. **Historical information sets:** live ALFRED verification needs a locally
    configured FRED API key. Its date-only metadata still does not certify
    intraday release times. Verified release evidence and archived weather
-   forecasts require actual archives. See [vintage instructions](vintage-data.md).
+   forecasts require actual archives. See [vintage instructions](../vintage-data.md).
 3. **New experiment:** select the accepted dataset, target, model variants,
    complete dependencies, hypotheses and future period, then use the
-   [new protocol gate](prospective-protocol.md). No real protocol was frozen;
+   [new protocol gate](../prospective-protocol.md). No real protocol was frozen;
    2024–2025 cannot become untouched again. A new runner must consume the new
    version-aware panel and enforce the frozen forecasting rules.
 4. **Executable portfolio study:** supply verified expiry-specific contracts,
    settlements, execution fills, FX, session/roll calendars and measured costs.
-   The [ledger](execution-input-contract.md) is implemented, but it is not a
+   The [ledger](../execution-input-contract.md) is implemented, but it is not a
    strategy, margin engine or empirical backtest.
 5. **GPU:** wait for the user to resume this work with the school's actual
    cluster instructions. No scheduler, account, partition, CUDA environment,

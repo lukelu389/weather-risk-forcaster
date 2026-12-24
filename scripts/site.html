@@ -54,18 +54,18 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--grid);font-si
 </section>
 
 <section aria-labelledby="h-cov"><h2 id="h-cov">How often did losses exceed VaR?</h2>
-<p>A well-calibrated 99% VaR is exceeded on 1% of days, and a 95% VaR on 5%. Too many exceptions means risk was understated. Too few means it was overstated, which could tie up capital.</p>
+<p>A well-calibrated 99% VaR is exceeded on 1% of days. Too many exceptions means risk was understated. Too few means it was overstated, which could tie up capital.</p>
 <div class="controls"><fieldset id="cov-asset"><legend>Asset</legend></fieldset><fieldset id="cov-level"><legend>Confidence</legend></fieldset></div>
 <div id="coverage"></div>
-<p class="note">Bars are 95% exact binomial intervals. They assume exceptions are independent, which clustered losses violate.</p>
+<p class="note">Bars are 95% exact binomial intervals. They assume exceptions are independent, which clustered losses violate. Models marked * are standard risk-desk benchmarks added after the evaluation.</p>
 <details><summary>Show as a table</summary><div class="scroll" id="coverage-table"></div></details>
 </section>
 
 <section aria-labelledby="h-weather"><h2 id="h-weather">What did weather add?</h2>
-<p>Each row compares a model with weather against the same model without it. The measure is the change in average quantile loss, the standard score for a VaR forecast. Left of zero, weather helped. On the equity basket, all three models scored worse with it.</p>
-<div class="controls"><fieldset id="wx-level"><legend>Confidence</legend></fieldset></div>
+<p>Each row compares a model with weather against the same model without it. The measure is the change in average quantile loss, the standard score for a VaR forecast. Left of zero, weather helped. On the equity basket, all three models scored worse with it over the full period.</p>
+<div class="controls"><fieldset id="wx-season"><legend>Period</legend></fieldset><fieldset id="wx-level"><legend>Confidence</legend></fieldset></div>
 <div id="weather"></div>
-<p class="note">Bars are 95% block-bootstrap intervals for each comparison alone, shown as a share of the model's average loss without weather. After adjusting for all 165 planned comparisons, no weather effect is statistically significant. That does not prove weather is irrelevant.</p>
+<p class="note">Bars are 95% block-bootstrap intervals for each comparison alone, shown as a share of the model's average loss without weather. <span id="wx-note"></span> That does not prove weather is irrelevant.</p>
 <details><summary>Show as a table</summary><div class="scroll" id="weather-table"></div></details>
 </section>
 
@@ -140,11 +140,12 @@ const pct=v=>n(v,1)+"%";
 function drawCoverage(){
  const asset=chosen("cov-asset"),level=Number(chosen("cov-level")),ref=100*(1-level);
  const rows=D.coverage.filter(r=>r.asset===asset&&r.level===level).map(r=>({...r,name:D.models[r.model],extra:`${r.k} of ${r.n} observations`}));
- intervals("coverage",rows,{ref,refLabel:`Target ${n(ref)}%`,fmt:pct,label:"Observed exception rate by model"});
+ intervals("coverage",rows,{ref,refLabel:`Target ${n(ref,level===.975?1:0)}%`,fmt:pct,label:"Observed exception rate by model"});
  table("coverage-table",["Model","Exceptions","Observations","Rate","95% interval"],rows.map(r=>[r.name,n(r.k),n(r.n),pct(r.value),`${pct(r.low)} to ${pct(r.high)}`]))}
 function drawWeather(){
- const level=Number(chosen("wx-level")),rows=D.weather.filter(r=>r.level===level).map(r=>({...r,name:`${D.assets[r.asset]}: ${r.pair}`,extra:`Adjusted p-value ${n(r.p,2)}`}));
+ const level=Number(chosen("wx-level")),season=chosen("wx-season"),rows=D.weather.filter(r=>r.level===level&&r.season===season).map(r=>({...r,name:`${D.assets[r.asset]}: ${r.pair}`,extra:`Adjusted p-value ${n(r.p,2)}`}));
  intervals("weather",rows,{ref:0,refLabel:"No change",fmt:signed,label:"Change in quantile loss from adding weather"});
+ $("wx-note").textContent=season==="all"?"After adjusting for all 165 planned comparisons, no weather effect is statistically significant.":"The seasonal split was added after the evaluation. After adjusting for its 54 comparisons, no gain is significant in either season. The gas regression is significantly worse with weather in summer at 97.5% and 99%.";
  table("weather-table",["Comparison","Change in loss","95% interval","Adjusted p-value"],rows.map(r=>[r.name,signed(r.value),`${signed(r.low)} to ${signed(r.high)}`,n(r.p,2)]))}
 function drawCad(){
  const rows=[...D.cad].sort((a,b)=>b.es-a.es),wide=$("cad").clientWidth>620,W=wide?980:420,L=wide?250:0,row=wide?34:50,H=rows.length*row,max=rows[0].es,x=v=>(W-L-80)*v/max;
@@ -156,8 +157,8 @@ function drawCad(){
  $("cad-note").textContent=`Average 99% ES in CAD per observation. The position resets to CAD 1 million each time, before costs. The worst actual loss was CAD ${n(D.worst)}. A lower number is not a better model.`;
  table("cad-table",["Model","Average 99% VaR (CAD)","Average 99% ES (CAD)"],rows.map(r=>[D.models[r.model],n(r.var),n(r.es)]))}
 D.facts.forEach(([value,text])=>{const d=el("div");d.append(el("dt",{},value),el("dd",{},text));$("facts").append(d)});
-const assets=Object.entries(D.assets),levels=[["0.99","99%"],["0.95","95%"]];
-options("asset",assets,drawRolling);options("cov-asset",assets,drawCoverage);options("cov-level",levels,drawCoverage);options("wx-level",levels,drawWeather);
+const assets=Object.entries(D.assets),levels=[["0.99","99%"],["0.975","97.5%"],["0.95","95%"]],seasons=[["all","Full period"],["winter","Winter (Nov–Mar)"],["summer","Summer (Apr–Oct)"]];
+options("asset",assets,drawRolling);options("cov-asset",assets,drawCoverage);options("cov-level",levels,drawCoverage);options("wx-season",seasons,()=>{if(chosen("wx-season")==="all"&&chosen("wx-level")==="0.975")document.querySelector('input[name="wx-level"]').checked=true;drawWeather()});options("wx-level",levels,()=>{if(chosen("wx-season")==="all"&&chosen("wx-level")==="0.975")document.querySelector('input[name="wx-season"][value="winter"]').checked=true;drawWeather()});
 const responsive=()=>{drawCoverage();drawWeather();drawCad()};
 drawRolling();responsive();let width=innerWidth;addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;responsive()}});
 </script>
