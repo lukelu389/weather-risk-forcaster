@@ -1,6 +1,6 @@
 # Weather-Aware Energy and Commodity Risk Forecaster
 
-A quantitative research portfolio project focused on defensible volatility and tail-risk forecasts. **Phase 1 only:** ingestion, provenance, validation, and time alignment. No predictive results, VaR estimates, trading performance, or claims of bank model approval exist yet.
+A quantitative research portfolio project focused on defensible volatility and tail-risk forecasts.
 
 ## Run the verified offline workflow
 
@@ -113,4 +113,3 @@ Local JSON manifests are the experiment log for this phase. They avoid introduci
 
 No random train/test splits are provided. `walk_forward_splits` supports expanding/rolling windows and a gap for overlapping target horizons. Later tuning, scaling and imputation must use training windows only; the final test period must be fixed before model selection. Previous test observations can enter later expanding training windows only after their labels have actually matured.
 
-Phase 1 deliberately stops here. Read the [phase review](docs/phase-1-review.md) before beginning Phase 2.
