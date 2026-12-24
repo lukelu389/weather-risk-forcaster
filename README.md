@@ -90,4 +90,4 @@ The published statistics can be checked from a clone. Refitting the models also 
 
 ## Authorship
 
-Built with substantial help from AI coding assistants (OpenAI Codex and Anthropic's Claude) for implementation, tests and documentation. Original code is under the [MIT license](LICENSE). Provider data and third-party materials keep their own terms.
+Built with help from AI coding assistants (OpenAI Codex and Anthropic's Claude) for implementation, tests and documentation. Original code is under the [MIT license](LICENSE). Provider data and third-party materials keep their own terms.
