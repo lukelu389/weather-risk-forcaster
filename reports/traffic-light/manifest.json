@@ -1,0 +1,15 @@
+{
+  "artifact_root": "manifest_directory",
+  "artifacts": {
+    "rolling.csv": "3452a4022ad4b3191af89a8bdd90f85cf270dda2001031c7de3e056eb66e6108",
+    "summary.csv": "63afeea0a79d963d986c86d8bd2379886fdc5286001af11ad8b5bd87275eeda3",
+    "traffic_light_report.md": "3a8d5a1e1ce9b33dd601296d2f043e6b892e4b7072bd47804272defa4a20aef0",
+    "worst_window.svg": "5b229d51fd394a3c8cc8666cf3453b98fb661c2f359165e6de2f985e48f584e1"
+  },
+  "manifest_kind": "published_subset",
+  "scope": "Post-exposure descriptive backtest of published exception flags; no model fitting or new tests.",
+  "source_sha256": {
+    "evidence/coverage-events.csv.gz": "95837926b3be14bdaa80c9a586bfc30a6f731a128e537b9b5c5f9acde3fb46ea"
+  },
+  "status": "passed"
+}
